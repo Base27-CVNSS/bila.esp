@@ -1,124 +1,125 @@
-menu "Xiaozhi Assistant"
+menu "Bila ESP - Trợ lý AI"
 
 config OTA_URL
-    string "Default OTA URL"
+    string "Địa chỉ OTA mặc định"
     default "https://api.tenclass.net/xiaozhi/ota/"
     help
-        The application will access this URL to check for new firmwares and server address.
+        Ứng dụng truy cập địa chỉ này để kiểm tra firmware mới và
+        lấy địa chỉ máy chủ.
 
 choice
-    prompt "Flash Assets"
+    prompt "Tài nguyên cần nạp"
     default FLASH_DEFAULT_ASSETS if !USE_EMOTE_MESSAGE_STYLE
     default FLASH_EXPRESSION_ASSETS if USE_EMOTE_MESSAGE_STYLE
     help
-        Select the assets to flash.
+        Chọn gói tài nguyên sẽ được nạp vào thiết bị.
 
     config FLASH_NONE_ASSETS
-        bool "Do not flash assets"
+        bool "Không nạp tài nguyên"
     config FLASH_DEFAULT_ASSETS
-        bool "Flash Default Assets"
+        bool "Nạp tài nguyên mặc định"
         depends on !USE_EMOTE_MESSAGE_STYLE
     config FLASH_CUSTOM_ASSETS
-        bool "Flash Custom Assets"
+        bool "Nạp tài nguyên tùy chỉnh"
     config FLASH_EXPRESSION_ASSETS
-        bool "Flash Emote Assets"
+        bool "Nạp tài nguyên biểu cảm"
         depends on USE_EMOTE_MESSAGE_STYLE
 endchoice
 
 config CUSTOM_ASSETS_FILE
     depends on FLASH_CUSTOM_ASSETS
-    string "Custom Assets File"
+    string "Tệp tài nguyên tùy chỉnh"
     default "assets.bin"
     help
-        The custom assets file to flash.
-        It can be a local file relative to the project directory or a remote url.
+        Tệp tài nguyên tùy chỉnh cần nạp. Có thể dùng tệp cục bộ
+        theo đường dẫn tương đối từ thư mục dự án hoặc một URL từ xa.
 
 choice
-    prompt "Default Language"
-    default LANGUAGE_ZH_CN
+    prompt "Ngôn ngữ mặc định"
+    default LANGUAGE_VI_VN
     help
-        Select device display language
+        Chọn ngôn ngữ hiển thị trên thiết bị.
 
     config LANGUAGE_ZH_CN
-        bool "Chinese"
+        bool "Tiếng Trung giản thể"
     config LANGUAGE_ZH_TW
-        bool "Chinese Traditional"
+        bool "Tiếng Trung phồn thể"
     config LANGUAGE_EN_US
-        bool "English"
+        bool "Tiếng Anh"
     config LANGUAGE_JA_JP
-        bool "Japanese"
+        bool "Tiếng Nhật"
     config LANGUAGE_KO_KR
-        bool "Korean"
+        bool "Tiếng Hàn"
     config LANGUAGE_VI_VN
-        bool "Vietnamese"
+        bool "Tiếng Việt"
     config LANGUAGE_TH_TH
-        bool "Thai"
+        bool "Tiếng Thái"
     config LANGUAGE_DE_DE
-        bool "German"
+        bool "Tiếng Đức"
     config LANGUAGE_FR_FR
-        bool "French"
+        bool "Tiếng Pháp"
     config LANGUAGE_ES_ES
-        bool "Spanish"
+        bool "Tiếng Tây Ban Nha"
     config LANGUAGE_IT_IT
-        bool "Italian"
+        bool "Tiếng Ý"
     config LANGUAGE_RU_RU
-        bool "Russian"
+        bool "Tiếng Nga"
     config LANGUAGE_AR_SA
-        bool "Arabic"
+        bool "Tiếng Ả Rập"
     config LANGUAGE_HI_IN
-        bool "Hindi"
+        bool "Tiếng Hindi"
     config LANGUAGE_PT_PT
-        bool "Portuguese"
+        bool "Tiếng Bồ Đào Nha"
     config LANGUAGE_PL_PL
-        bool "Polish"
+        bool "Tiếng Ba Lan"
     config LANGUAGE_CS_CZ
-        bool "Czech"
+        bool "Tiếng Séc"
     config LANGUAGE_FI_FI
-        bool "Finnish"
+        bool "Tiếng Phần Lan"
     config LANGUAGE_TR_TR
-        bool "Turkish"
+        bool "Tiếng Thổ Nhĩ Kỳ"
     config LANGUAGE_ID_ID
-        bool "Indonesian"
+        bool "Tiếng Indonesia"
     config LANGUAGE_UK_UA
-        bool "Ukrainian"
+        bool "Tiếng Ukraina"
     config LANGUAGE_RO_RO
-        bool "Romanian"
+        bool "Tiếng Romania"
     config LANGUAGE_BG_BG
-        bool "Bulgarian"
+        bool "Tiếng Bulgaria"
     config LANGUAGE_CA_ES
-        bool "Catalan"
+        bool "Tiếng Catalan"
     config LANGUAGE_DA_DK
-        bool "Danish"
+        bool "Tiếng Đan Mạch"
     config LANGUAGE_EL_GR
-        bool "Greek"
+        bool "Tiếng Hy Lạp"
     config LANGUAGE_FA_IR
-        bool "Persian"
+        bool "Tiếng Ba Tư"
     config LANGUAGE_FIL_PH
-        bool "Filipino"
+        bool "Tiếng Filipino"
     config LANGUAGE_HE_IL
-        bool "Hebrew"
+        bool "Tiếng Do Thái"
     config LANGUAGE_HR_HR
-        bool "Croatian"
+        bool "Tiếng Croatia"
     config LANGUAGE_HU_HU
-        bool "Hungarian"
+        bool "Tiếng Hungary"
     config LANGUAGE_MS_MY
-        bool "Malay"
+        bool "Tiếng Mã Lai"
     config LANGUAGE_NB_NO
-        bool "Norwegian"
+        bool "Tiếng Na Uy"
     config LANGUAGE_NL_NL
-        bool "Dutch"
+        bool "Tiếng Hà Lan"
     config LANGUAGE_SK_SK
-        bool "Slovak"
+        bool "Tiếng Slovak"
     config LANGUAGE_SL_SI
-        bool "Slovenian"
+        bool "Tiếng Slovenia"
     config LANGUAGE_SV_SE
-        bool "Swedish"
+        bool "Tiếng Thụy Điển"
     config LANGUAGE_SR_RS
-        bool "Serbian"
+        bool "Tiếng Serbia"
 endchoice
 
 choice BOARD_TYPE
-    prompt "Target Board"
+    prompt "Bo mạch mục tiêu"
     default BOARD_TYPE_BREAD_COMPACT_ESP32 if IDF_TARGET_ESP32
     default BOARD_TYPE_XMINI_C3_V3 if IDF_TARGET_ESP32C3
     default BOARD_TYPE_ESP_SENSAIRSHUTTLE if IDF_TARGET_ESP32C5
@@ -127,8 +128,8 @@ choice BOARD_TYPE
     default BOARD_TYPE_ESP32_P4_FUNCTION_EV_BOARD if IDF_TARGET_ESP32P4
     default BOARD_TYPE_ESP32_S31_FUNCTION_COREBOARD_1 if IDF_TARGET_ESP32S31
     help
-        Select the physical board hardware implementation.
-        The OTA board type and firmware variant name are configured separately.
+        Chọn đúng phần cứng bo mạch vật lý.
+        Kiểu bo mạch OTA và tên biến thể firmware được cấu hình riêng.
 
     config BOARD_TYPE_ATK_DNESP32S3
         bool "Alientek ATK-DNESP32S3 Development Board (正点原子)"
