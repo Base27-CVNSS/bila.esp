@@ -1,49 +1,53 @@
-# Account and Device Support
+# 🛟 Hỗ trợ tài khoản và thiết bị
 
-This GitHub repository tracks the open-source XiaoZhi device firmware. Account recovery, device ownership, and cloud-service requests are handled outside the public issue tracker.
+Kho GitHub này quản lý mã nguồn mở của firmware Bila ESP/Xiaozhi. Yêu cầu khôi phục tài khoản, xác minh quyền sở hữu thiết bị và dịch vụ đám mây không được xử lý trong Issue công khai.
 
-## Unbind a Previously Owned Device
+## 🔓 Gỡ liên kết thiết bị đã qua sử dụng
 
-If you purchased or received a used device that is still bound to another person's account:
+Nếu bạn mua hoặc nhận một thiết bị cũ vẫn còn liên kết với tài khoản của người khác:
 
-1. Collect the device ID and MAC address using the instructions below.
-2. Email [xiaozhi.ai@tenclass.com](mailto:xiaozhi.ai@tenclass.com?subject=Device%20unbinding%20request) with both identifiers.
-3. Use an email subject such as `Device unbinding / 解绑设备 - Device ID XXX - MAC address XXX`.
+1. Thu thập **mã thiết bị** và **địa chỉ MAC** theo hướng dẫn bên dưới.
+2. Gửi riêng cả hai thông tin đến [xiaozhi.ai@tenclass.com](mailto:xiaozhi.ai@tenclass.com?subject=Device%20unbinding%20request).
+3. Có thể dùng tiêu đề: `Yêu cầu gỡ liên kết thiết bị - Device ID XXX - MAC address XXX`.
 
-For multiple devices, attach a list containing the device ID and MAC address for each device.
+Nếu cần xử lý nhiều thiết bị, hãy đính kèm danh sách mã thiết bị và địa chỉ MAC tương ứng.
 
-> **Privacy:** Send device IDs and MAC addresses only by email. Do not post them in a public GitHub issue, discussion, screenshot, or log.
+> [!CAUTION]
+> Chỉ gửi mã thiết bị và địa chỉ MAC qua email riêng. Không đăng các thông tin này trong Issue, Discussion, ảnh chụp màn hình hoặc nhật ký công khai.
 
-### Why Both Identifiers Are Required
+### Vì sao cần cả hai thông tin?
 
-- The **MAC address** uniquely identifies the physical device hardware.
-- The **device ID** is obtained by asking the AI running on the device. Providing the value reported by the device helps demonstrate that the requester has the device in hand and can operate it.
+- **Địa chỉ MAC** giúp nhận diện phần cứng vật lý.
+- **Mã thiết bị** được lấy từ trợ lý AI đang chạy trên thiết bị, qua đó hỗ trợ xác minh người yêu cầu đang có thiết bị và có thể sử dụng thiết bị.
 
-Together, these identifiers help the support team locate the correct binding record and avoid unbinding the wrong device.
+Hai thông tin giúp đội hỗ trợ xác định đúng bản ghi liên kết và giảm nguy cơ gỡ nhầm thiết bị.
 
-### Find the Device ID
+### Cách tìm mã thiết bị
 
-If the device can connect and have a conversation, ask it:
+Nếu thiết bị có thể kết nối và hội thoại, hãy hỏi:
 
-> What is my device ID?
+> Mã thiết bị của tôi là gì?
 
-Record the complete value reported by the device. Both the device ID and MAC address are required for the standard unbinding process. If the device cannot have a conversation or does not return a device ID, explain this in the email; the support team may require other proof of possession. Do not guess or substitute a temporary activation code.
+Ghi lại đầy đủ giá trị thiết bị trả về. Không dùng mã kích hoạt tạm thời để thay thế. Nếu thiết bị không thể hội thoại hoặc không trả về mã, hãy mô tả rõ trong email; đội hỗ trợ có thể yêu cầu bằng chứng sở hữu khác.
 
-### Find the MAC Address
+### Cách tìm địa chỉ MAC
 
-1. Connect the powered-on device to a computer with a data-capable USB cable.
-2. Open the device's serial port with a serial terminal. Developers with an ESP-IDF environment can use `idf.py monitor`.
-3. Keep the serial terminal open and restart the device so that the complete startup log is captured.
-4. Search the log for a line similar to:
+1. Kết nối thiết bị đang bật với máy tính bằng cáp USB có truyền dữ liệu.
+2. Mở cổng nối tiếp bằng phần mềm terminal. Nếu đã cài ESP-IDF, có thể chạy `idf.py monitor`.
+3. Giữ cửa sổ terminal mở và khởi động lại thiết bị để thu đủ nhật ký khởi động.
+4. Tìm một dòng tương tự:
 
    ```text
    wifi:mode : sta (aa:bb:cc:dd:ee:ff)
    ```
 
-5. The value inside the parentheses is the Wi-Fi MAC address to include in the email.
+5. Giá trị trong ngoặc là địa chỉ MAC Wi-Fi cần gửi qua email.
 
-If that line does not appear, search the startup log for `MAC` or `mac_address`. If you still cannot identify it, attach the exact device model and explain the situation in the private email. Do not upload the unredacted startup log to a public GitHub issue because it may contain the MAC address, UUID, Wi-Fi name, and other device information.
+Nếu không có dòng trên, hãy tìm từ khóa `MAC` hoặc `mac_address` trong nhật ký. Nếu vẫn không xác định được, hãy gửi tên chính xác của thiết bị và mô tả tình trạng qua email riêng.
 
-## Other Account and Cloud-Service Requests
+> [!WARNING]
+> Không tải nguyên bản nhật ký khởi động lên Issue công khai. Nhật ký có thể chứa địa chỉ MAC, UUID, tên Wi-Fi và dữ liệu riêng tư khác.
 
-For verification codes, password recovery, activation, agent configuration, voiceprint, voice cloning, and other cloud services, use the [XiaoZhi AI website](https://xiaozhi.me/).
+## ☁️ Yêu cầu tài khoản và dịch vụ đám mây khác
+
+Đối với mã xác minh, khôi phục mật khẩu, kích hoạt, cấu hình tác nhân, dấu giọng nói, nhân bản giọng nói và các dịch vụ đám mây khác, hãy sử dụng trang [XiaoZhi AI](https://xiaozhi.me/).

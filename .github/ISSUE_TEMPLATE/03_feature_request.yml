@@ -1,50 +1,50 @@
-name: Feature request
-description: Propose an improvement to a supported device or the common firmware
-title: "[Feature] "
+name: Đề xuất tính năng
+description: Đề xuất cải tiến cho thiết bị được hỗ trợ hoặc firmware dùng chung
+title: "[Tính năng] "
 labels: ['enhancement']
 body:
   - type: markdown
     attributes:
       value: |
-        Use the **Board support request** form for a new board, hardware revision, or product variant. Account and cloud-product requests belong on the [XiaoZhi AI website](https://xiaozhi.me/).
+        Với bo mạch mới, phiên bản phần cứng mới hoặc biến thể sản phẩm, hãy dùng biểu mẫu **Yêu cầu hỗ trợ bo mạch**. Yêu cầu tài khoản và sản phẩm đám mây được xử lý trên [trang XiaoZhi AI](https://xiaozhi.me/).
 
   - type: checkboxes
     id: checklist
     attributes:
-      label: Before submitting
+      label: Trước khi gửi
       options:
-        - label: I have searched the existing feature requests and did not find the same proposal.
+        - label: Tôi đã tìm kiếm các đề xuất hiện có và không thấy nội dung trùng lặp.
           required: true
 
   - type: input
     id: scope
     attributes:
-      label: Affected device or area
-      description: Enter the device, board target, or firmware area. Enter "All devices" for a general request.
-      placeholder: ex. df-k10, audio, display, protocol, or All devices
+      label: Thiết bị hoặc thành phần bị ảnh hưởng
+      description: Nhập thiết bị, bo mạch mục tiêu hoặc thành phần firmware. Nhập “Tất cả thiết bị” nếu đề xuất áp dụng chung.
+      placeholder: "Ví dụ: df-k10, âm thanh, màn hình, giao thức hoặc Tất cả thiết bị"
     validations:
       required: true
 
   - type: textarea
     id: problem
     attributes:
-      label: Problem or use case
-      description: Explain the current limitation and why the requested change would be useful.
+      label: Vấn đề hoặc tình huống sử dụng
+      description: Giải thích giới hạn hiện tại và lý do thay đổi này hữu ích.
     validations:
       required: true
 
   - type: textarea
     id: solution
     attributes:
-      label: Requested behavior
-      description: Describe the result or behavior you would like to see.
+      label: Hành vi mong muốn
+      description: Mô tả kết quả hoặc hành vi bạn muốn có.
     validations:
       required: true
 
   - type: textarea
     id: context
     attributes:
-      label: Additional context
-      description: Optionally add alternatives, screenshots, diagrams, links, or testing information.
+      label: Thông tin bổ sung
+      description: Có thể thêm phương án khác, ảnh chụp, sơ đồ, liên kết hoặc thông tin kiểm thử.
     validations:
       required: false

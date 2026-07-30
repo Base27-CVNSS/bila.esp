@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Unbind a previously owned device
-    url: https://github.com/78/xiaozhi-esp32/blob/main/.github/SUPPORT.md#unbind-a-previously-owned-device
-    about: If the device is bound to another account, email its device ID and MAC address privately. Do not post these identifiers in a public issue.
-  - name: Other cloud services and account requests
+  - name: Gỡ liên kết thiết bị đã qua sử dụng
+    url: https://github.com/Base27-CVNSS/bila.esp/blob/main/.github/SUPPORT.md
+    about: Nếu thiết bị đang liên kết với tài khoản khác, hãy gửi riêng mã thiết bị và địa chỉ MAC qua email; không đăng công khai.
+  - name: Yêu cầu tài khoản và dịch vụ đám mây
     url: https://xiaozhi.me/
-    about: Use the XiaoZhi AI website for activation, agent configuration, voiceprint, voice cloning, and other cloud services
+    about: Dùng trang XiaoZhi AI để kích hoạt, cấu hình tác nhân, dấu giọng nói, nhân bản giọng nói và các dịch vụ đám mây khác.

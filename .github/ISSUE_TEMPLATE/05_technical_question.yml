@@ -1,42 +1,42 @@
-name: Firmware development question
-description: Ask a focused technical question about this repository or supported hardware
-title: "[Question] "
+name: Câu hỏi phát triển firmware
+description: Đặt câu hỏi kỹ thuật cụ thể về kho mã nguồn hoặc phần cứng được hỗ trợ
+title: "[Câu hỏi] "
 labels: ['question']
 body:
   - type: markdown
     attributes:
       value: |
-        This form is for technical questions about the open-source firmware. For device unbinding, email [xiaozhi.ai@tenclass.com](mailto:xiaozhi.ai@tenclass.com?subject=Device%20unbinding%20request) privately with the device ID and MAC address. Other account and cloud-service requests belong on the [XiaoZhi AI website](https://xiaozhi.me/).
+        Biểu mẫu này dành cho câu hỏi kỹ thuật về firmware mã nguồn mở. Để gỡ liên kết thiết bị, hãy gửi riêng mã thiết bị và địa chỉ MAC đến [xiaozhi.ai@tenclass.com](mailto:xiaozhi.ai@tenclass.com?subject=Device%20unbinding%20request). Yêu cầu tài khoản và dịch vụ đám mây khác được xử lý trên [trang XiaoZhi AI](https://xiaozhi.me/).
 
   - type: checkboxes
     id: checklist
     attributes:
-      label: Before submitting
+      label: Trước khi gửi
       options:
-        - label: I have searched the repository and existing issues and did not find an answer.
+        - label: Tôi đã tìm trong kho mã nguồn và các Issue hiện có nhưng chưa thấy câu trả lời.
           required: true
 
   - type: input
     id: context
     attributes:
-      label: Relevant device, version, or code area
-      description: Enter the device/model, board target, source or firmware version, file, or subsystem that matters to the question.
-      placeholder: ex. zhengchen-cam on v2.2.6, or main/audio on current main
+      label: Thiết bị, phiên bản hoặc vùng mã liên quan
+      description: Nhập thiết bị/model, bo mạch mục tiêu, phiên bản mã nguồn/firmware, tệp hoặc phân hệ liên quan.
+      placeholder: "Ví dụ: zhengchen-cam trên v2.2.6 hoặc main/audio của nhánh main hiện tại"
     validations:
       required: true
 
   - type: textarea
     id: question
     attributes:
-      label: Goal and question
-      description: Explain what you are trying to accomplish and state the specific technical question.
+      label: Mục tiêu và câu hỏi
+      description: Giải thích điều bạn muốn thực hiện và nêu câu hỏi kỹ thuật cụ thể.
     validations:
       required: true
 
   - type: textarea
     id: attempted
     attributes:
-      label: What have you tried?
-      description: Optionally include relevant files, commands, experiments, logs, screenshots, or a minimal example.
+      label: Bạn đã thử những gì?
+      description: Có thể thêm tệp, câu lệnh, thử nghiệm, nhật ký, ảnh chụp hoặc ví dụ tối thiểu liên quan.
     validations:
       required: false
